@@ -1,0 +1,32 @@
+services:
+  frontend:
+    image: calculator:latest.v-4
+    build:
+      context: ./dist_client
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /api/controller
+    container_name: cliente_descuentos
+    ports:
+      - "3000:80"
+    networks:
+
+      - i2ex-ayvc-net
+  backend:
+    image: calculator:latestv-4
+    build:
+      context: ./dis_server
+    container_name: servicio_descuentos
+    environment:
+      SERVER_PORT: 8080
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-ayvc-net
+    depends_on:
+      - frontend
+
+networks:
+  i2ex-ayvc-net:
+    external: true
